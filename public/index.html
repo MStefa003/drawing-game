@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skribbl Clone - Draw & Guess Game</title>
+    <meta name="description"
+        content="A free multiplayer drawing and guessing game. Draw and guess words with your friends!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enhancements.css">
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-container">
+            <div class="branding">
+                <h1 class="game-title">
+                    <span style="color: var(--logo-1)">s</span><span style="color: var(--logo-2)">k</span><span
+                        style="color: var(--logo-3)">r</span><span style="color: var(--logo-4)">i</span><span
+                        style="color: var(--logo-5)">b</span><span style="color: var(--logo-6)">b</span><span
+                        style="color: var(--logo-7)">l</span><span style="color: var(--logo-1)">.</span><span
+                        style="color: var(--logo-2)">c</span><span style="color: var(--logo-3)">l</span><span
+                        style="color: var(--logo-4)">o</span><span style="color: var(--logo-5)">n</span><span
+                        style="color: var(--logo-6)">e</span>
+                </h1>
+                <p class="game-tagline">The funny drawing & guessing game!</p>
+            </div>
+
+            <div class="setup-card">
+                <!-- Avatar Preview -->
+                <div class="avatar-section">
+                    <div class="avatar-preview" id="avatar-preview">😊</div>
+                    <div class="avatar-customizer">
+                        <div class="color-picker">
+                            <div class="avatar-color" style="background: #ff6b6b" data-color="#ff6b6b"></div>
+                            <div class="avatar-color" style="background: #feca57" data-color="#feca57"></div>
+                            <div class="avatar-color" style="background: #48dbfb" data-color="#48dbfb"></div>
+                            <div class="avatar-color" style="background: #1dd1a1" data-color="#1dd1a1"></div>
+                            <div class="avatar-color" style="background: #ff9ff3" data-color="#ff9ff3"></div>
+                            <div class="avatar-color" style="background: #54a0ff" data-color="#54a0ff"></div>
+                            <div class="avatar-color" style="background: #5f27cd" data-color="#5f27cd"></div>
+                        </div>
+                        <div class="face-picker">
+                            <button class="face-btn active" data-face="0">😊</button>
+                            <button class="face-btn" data-face="1">😎</button>
+                            <button class="face-btn" data-face="2">🤓</button>
+                            <button class="face-btn" data-face="3">😜</button>
+                            <button class="face-btn" data-face="4">🥳</button>
+                            <button class="face-btn" data-face="5">🤠</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-form">
+                    <div class="input-group">
+                        <input type="text" id="username-input" placeholder="Enter your name..." maxlength="20"
+                            autocomplete="off">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="play-btn" class="btn btn-play btn-large"
+                            data-tooltip="Create or join a public game">Play!</button>
+                        <button id="create-room-btn" class="btn btn-create"
+                            data-tooltip="Create a private room with custom settings">Create Private Room</button>
+                    </div>
+
+                    <div class="join-section">
+                        <div class="divider">OR</div>
+                        <div class="join-room-input">
+                            <input type="text" id="room-code-input" placeholder="Room Code" maxlength="6"
+                                autocomplete="off">
+                            <button id="join-room-btn" class="btn btn-primary"
+                                data-tooltip="Enter room code to join">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Authentic Footer Columns -->
+        <!-- Simple Footer -->
+        <div class="landing-footer-simple">
+            <p>skribbl.clone © 2026 • <a href="#"
+                    onclick="document.getElementById('how-to-play-modal').classList.add('active'); return false;">How
+                    to play</a></p>
+        </div>
+    </div>
+
+
+
+    <!-- Lobby Page -->
+    <div id="lobby-page" class="page">
+        <div class="lobby-container">
+            <div class="lobby-header">
+                <h2>Private Room</h2>
+                <div class="room-code-display">
+                    <span class="room-code" id="display-room-code">ABCDEF</span>
+                    <button class="copy-btn" id="copy-code-btn" data-tooltip="Copy room code to clipboard">📋</button>
+                </div>
+            </div>
+
+            <div class="lobby-content">
+                <div class="lobby-main-area">
+                    <!-- Left Column: Settings -->
+                    <div class="settings-column">
+                        <div class="room-settings" id="room-settings">
+                            <h3 class="section-title">⚙️ Game Settings</h3>
+
+                            <div class="setting-group">
+                                <label>Language</label>
+                                <div class="setting-options" id="language-options">
+                                    <button class="setting-btn active" data-value="english"
+                                        data-tooltip="English words only">🇬🇧 English</button>
+                                    <button class="setting-btn" data-value="greek" data-tooltip="Greek words only">🇬🇷
+                                        Greek</button>
+                                    <button class="setting-btn" data-value="both"
+                                        data-tooltip="Mix of both languages">🌍 Both</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <label>Difficulty</label>
+                                <div class="setting-options" id="difficulty-options">
+                                    <button class="setting-btn" data-value="easy">Easy</button>
+                                    <button class="setting-btn" data-value="medium">Medium</button>
+                                    <button class="setting-btn" data-value="hard">Hard</button>
+                                    <button class="setting-btn active" data-value="all">All</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <label>Round Time: <span id="round-time-display">80</span>s</label>
+                                <input type="range" id="round-time-slider" min="30" max="180" value="80" step="10">
+                            </div>
+
+                            <div class="setting-group">
+                                <label>Rounds: <span id="rounds-display">3</span></label>
+                                <input type="range" id="rounds-slider" min="1" max="10" value="3" step="1">
+                            </div>
+                        </div>
+
+                        <!-- Settings Display for Non-Hosts -->
+                        <div class="settings-display hidden" id="settings-display">
+                            <h3 class="section-title">⚙️ Game Settings</h3>
+                            <div class="settings-info">
+                                <p><strong>Language:</strong> <span id="display-language">English</span></p>
+                                <p><strong>Difficulty:</strong> <span id="display-difficulty">All</span></p>
+                                <p><strong>Round Time:</strong> <span id="display-roundtime">80</span>s</p>
+                                <p><strong>Rounds:</strong> <span id="display-rounds">3</span></p>
+                            </div>
+                        </div>
+
+                        <div class="invite-section">
+                            <p>Invite your friends:</p>
+                            <div class="invite-link">
+                                <input type="text" id="invite-link" readonly>
+                                <button class="copy-btn" id="copy-link-btn"
+                                    data-tooltip="Copy invite link to clipboard">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Players -->
+                    <div class="players-column">
+                        <div class="players-list-container">
+                            <div class="section-title">Players</div>
+                            <div id="lobby-players">
+                                <!-- Players will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lobby-footer">
+                    <div class="lobby-actions">
+                        <button id="start-game-btn" class="btn btn-success btn-large"
+                            data-tooltip="Start the game (Host only)" disabled>
+                            Start Game
+                        </button>
+                        <button id="leave-room-btn" class="btn btn-secondary">Leave Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Game Page -->
+    <div id="game-page" class="page">
+        <div class="game-container">
+            <!-- Header -->
+            <div class="game-header">
+                <div class="header-left">
+                    <div class="game-logo-small">skribbl</div>
+                    <div class="round-info">
+                        Round <span id="current-round">1</span> of <span id="total-rounds">3</span>
+                    </div>
+                    <button id="in-game-invite-btn" class="btn"
+                        style="margin-left: 15px; background: #56CCF2; border-color: #2D9CDB; font-size: 0.8rem; padding: 4px 12px; color: white;">Invite</button>
+                </div>
+                <div class="word-display">
+                    <span id="word-hint">_ _ _ _ _</span>
+                </div>
+                <div class="header-right">
+                    <div class="timer-display">
+                        <span class="timer-text" id="timer-text">80</span>
+                    </div>
+                    <button id="skip-btn" class="btn btn-secondary btn-small">Skip</button>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-main">
+                <!-- Players Sidebar -->
+                <div class="players-sidebar">
+                    <div class="players-list" id="game-players">
+                        <!-- Players will be added here -->
+                    </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="canvas-area">
+                    <!-- Choosing Word Overlay -->
+                    <div id="choosing-overlay" class="choosing-overlay hidden">
+                        <div class="choosing-content">
+                            <div class="choosing-icon">🎨</div>
+                            <div class="choosing-text"><span id="choosing-player-name">Player</span> is choosing a
+                                word...</div>
+                        </div>
+                    </div>
+                    <canvas id="drawing-canvas"></canvas>
+
+                    <!-- Drawing Tools (only visible when drawing) -->
+                    <div class="drawing-tools" id="drawing-tools">
+                        <div class="tool-group colors">
+                            <div class="color-row">
+                                <div class="color-swatch" data-color="#000000" style="background: #000000"></div>
+                                <div class="color-swatch" data-color="#ffffff" style="background: #ffffff"></div>
+                                <div class="color-swatch" data-color="#c1c1c1" style="background: #c1c1c1"></div>
+                                <div class="color-swatch" data-color="#ef130b" style="background: #ef130b"></div>
+                                <div class="color-swatch" data-color="#ff7100" style="background: #ff7100"></div>
+                                <div class="color-swatch" data-color="#ffe400" style="background: #ffe400"></div>
+                                <div class="color-swatch" data-color="#00cc00" style="background: #00cc00"></div>
+                                <div class="color-swatch" data-color="#00b2ff" style="background: #00b2ff"></div>
+                                <div class="color-swatch" data-color="#231fd3" style="background: #231fd3"></div>
+                                <div class="color-swatch" data-color="#a300ba" style="background: #a300ba"></div>
+                            </div>
+                            <div class="color-row">
+                                <div class="color-swatch" data-color="#4a3728" style="background: #4a3728"></div>
+                                <div class="color-swatch" data-color="#d4a774" style="background: #d4a774"></div>
+                                <div class="color-swatch" data-color="#ff7d7d" style="background: #ff7d7d"></div>
+                                <div class="color-swatch" data-color="#ffb366" style="background: #ffb366"></div>
+                                <div class="color-swatch" data-color="#ffeb99" style="background: #ffeb99"></div>
+                                <div class="color-swatch" data-color="#66e066" style="background: #66e066"></div>
+                                <div class="color-swatch" data-color="#66d1ff" style="background: #66d1ff"></div>
+                                <div class="color-swatch" data-color="#7e7ae6" style="background: #7e7ae6"></div>
+                                <div class="color-swatch" data-color="#e699ef" style="background: #e699ef"></div>
+                                <div class="color-swatch" data-color="#a1efe1" style="background: #a1efe1"></div>
+                            </div>
+                        </div>
+                        <div class="tool-group tools">
+                            <button class="tool-btn active" data-tool="brush" title="Brush">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                                </svg>
+                            </button>
+                            <button class="tool-btn" data-tool="fill" title="Fill">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M16.56 8.94L7.62 0 6.21 1.41l2.38 2.38-5.15 5.15c-.59.59-.59 1.54 0 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.58.59-1.53 0-2.12zM5.21 10L10 5.21 14.79 10H5.21zM19 11.5s-2 2.17-2 3.5c0 1.1.9 2 2 2s2-.9 2-2c0-1.33-2-3.5-2-3.5z" />
+                                </svg>
+                            </button>
+                            <button class="tool-btn" data-tool="eraser" title="Eraser">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M16.24 3.56l4.95 4.94c.78.79.78 2.05 0 2.84L12 20.53a4.01 4.01 0 0 1-5.66 0L2.81 17c-.78-.79-.78-2.05 0-2.84l10.6-10.6c.79-.78 2.05-.78 2.83 0zm-1.41 1.42L6.93 12.9l2.83 2.83 7.9-7.9-2.83-2.85zM5.52 14.31l2.83 2.83.7-.7-2.83-2.83-.7.7z" />
+                                </svg>
+                            </button>
+                            <div class="tool-divider"></div>
+                            <button class="tool-btn" id="undo-btn" title="Undo">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" />
+                                </svg>
+                            </button>
+                            <button class="tool-btn" id="clear-btn" title="Clear">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="tool-group sizes">
+                            <button class="size-btn" data-size="4"><span
+                                    style="width: 8px; height: 8px;"></span></button>
+                            <button class="size-btn active" data-size="8"><span
+                                    style="width: 14px; height: 14px;"></span></button>
+                            <button class="size-btn" data-size="16"><span
+                                    style="width: 22px; height: 22px;"></span></button>
+                            <button class="size-btn" data-size="32"><span
+                                    style="width: 32px; height: 32px;"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages will be added here -->
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Type your guess here..." autocomplete="off">
+                        <button id="send-btn" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Word Selection Modal -->
+    <div id="word-modal" class="modal">
+        <div class="modal-content word-selection">
+            <h2>Choose a word to draw!</h2>
+            <div class="word-options" id="word-options">
+                <!-- Words will be added here -->
+            </div>
+            <div class="word-timer">
+                <span id="word-timer-text">15</span>s
+            </div>
+        </div>
+    </div>
+
+    <!-- Round End Modal -->
+    <div id="round-end-modal" class="modal">
+        <div class="modal-content round-end">
+            <h2>Round Over!</h2>
+            <p class="revealed-word">The word was: <span id="revealed-word">???</span></p>
+            <div class="round-scores" id="round-scores">
+                <!-- Scores will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game End Modal -->
+    <div id="game-end-modal" class="modal">
+        <div class="modal-content game-end">
+            <!-- ... -->
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="how-to-play-modal" class="modal">
+        <div class="modal-content info-modal unified-card">
+            <div class="modal-header">
+                <h2>How to Play</h2>
+                <button class="close-btn"
+                    onclick="document.getElementById('how-to-play-modal').classList.remove('active')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="instruction-step">
+                    <div class="step-icon">✏️</div>
+                    <div class="step-text">
+                        <h3>Draw & Guess</h3>
+                        <p>One person draws a word while others guess it. Be fast to get more points!</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-icon">🏆</div>
+                    <div class="step-text">
+                        <h3>Score Points</h3>
+                        <p>The faster you guess, the more points you get. The drawer gets points if others guess
+                            correctly.</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-icon">👑</div>
+                    <div class="step-text">
+                        <h3>Win the Game</h3>
+                        <p>After a set number of rounds, the player with the most points wins!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary"
+                    onclick="document.getElementById('how-to-play-modal').classList.remove('active')">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
